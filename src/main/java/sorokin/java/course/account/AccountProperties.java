@@ -12,10 +12,10 @@ public class AccountProperties {
             @Value("${account.default-amount}") int defaultAmount,
             @Value("${account.transfer-commission}") double transferCommission
     ) {
-        if (defaultAmount < 0) {
+        if (defaultAmount < 0.0) {
             throw new IllegalArgumentException("account.default-amount must be >= 0");
         }
-        if (!Double.isFinite(transferCommission) || transferCommission < 0 || transferCommission > 1) {
+        if (!Double.isFinite(transferCommission) || transferCommission < 0.0 || transferCommission > 1.0) {
             throw new IllegalArgumentException("account.transfer-commission must be a finite value in [0, 1]");
         }
         this.defaultAmount = defaultAmount;
