@@ -1,24 +1,35 @@
 package sorokin.java.course.account;
 
-public class Account {
+import jakarta.persistence.*;
+import sorokin.java.course.user.User;
 
-    private final int id;
-    private final int userId;
+@Entity
+@Table( name = "accounts")
+public class Account {
+    @Id
+    @GeneratedValue(strategy = GenerationType.IDENTITY )
+    private Long id;
+
+    @ManyToOne(fetch  = FetchType.LAZY)
+    @JoinColumn(name = "user_id", nullable = false)
+    private User user;
+
+    @Column( name = "money_amount")
     private int moneyAmount;
 
-    public Account(int id, int userId, int moneyAmount) {
-        this.id = id;
-        this.userId = userId;
+    public Account() {
+    }
+
+    public Account(User user, int moneyAmount) {
+        this.user = user;
         this.moneyAmount = moneyAmount;
     }
 
-    public int getId() {
+    public Long getId() {
         return id;
     }
 
-    public int getUserId() {
-        return userId;
-    }
+    public Long getUserId() {return user.getId();}
 
     public int getMoneyAmount() {
         return moneyAmount;
@@ -26,8 +37,7 @@ public class Account {
 
     public void setMoneyAmount(int moneyAmount) {
         if (moneyAmount < 0) {
-            throw new IllegalArgumentException("Attempted to set moneyAmount less than 0");
-        }
+            throw new IllegalArgumentException("Attempted to set moneyAmount less than 0");}
         this.moneyAmount = moneyAmount;
     }
 
@@ -35,7 +45,7 @@ public class Account {
     public String toString() {
         return "Account{" +
                 "id=" + id +
-                ", userId=" + userId +
+                ", userId=" + user.getId() +
                 ", moneyAmount=" + moneyAmount +
                 '}';
     }
